@@ -1,0 +1,334 @@
+/* BillWise Custom Dark Fintech Theme for Streamlit */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bw-bg-main: #0B1120;
+    --bw-bg-sidebar: #111827;
+    --bw-bg-card: #172033;
+    --bw-border: rgba(148, 163, 184, 0.16);
+    --bw-primary: #818CF8;
+    --bw-secondary: #38BDF8;
+    --bw-success: #22C55E;
+    --bw-warning: #F59E0B;
+    --bw-error: #EF4444;
+    --bw-text-primary: #F8FAFC;
+    --bw-text-secondary: #94A3B8;
+}
+
+html, body, [class*="css"], .stApp {
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: var(--bw-bg-main);
+    color: var(--bw-text-primary);
+}
+
+.stApp {
+    background: radial-gradient(circle at top right, rgba(129, 140, 248, 0.08), transparent 38%),
+                radial-gradient(circle at bottom left, rgba(56, 189, 248, 0.06), transparent 36%),
+                var(--bw-bg-main);
+}
+
+/* Main container spacing */
+.block-container {
+    padding-top: 1.5rem;
+    padding-bottom: 3rem;
+    max-width: 1340px;
+}
+
+/* Sidebar styling */
+section[data-testid="stSidebar"] {
+    background-color: var(--bw-bg-sidebar);
+    border-right: 1px solid var(--bw-border);
+}
+
+section[data-testid="stSidebar"] .block-container {
+    padding-top: 1.25rem;
+}
+
+/* Sidebar Brand Card */
+.bw-brand-box {
+    background: linear-gradient(135deg, rgba(129, 140, 248, 0.18), rgba(56, 189, 248, 0.12));
+    border: 1px solid rgba(129, 140, 248, 0.35);
+    border-radius: 16px;
+    padding: 1rem 1.05rem;
+    margin-bottom: 1rem;
+}
+
+.bw-brand-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.bw-logo-badge {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #818CF8, #38BDF8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: #0B1120;
+    flex-shrink: 0;
+    box-shadow: 0 6px 18px rgba(129, 140, 248, 0.32);
+}
+
+.bw-brand-title {
+    font-size: 1.28rem;
+    font-weight: 800;
+    color: var(--bw-text-primary);
+    line-height: 1.15;
+    margin: 0;
+}
+
+.bw-brand-tagline {
+    font-size: 0.78rem;
+    color: var(--bw-secondary);
+    margin: 0.2rem 0 0 0;
+    font-weight: 500;
+}
+
+.bw-date-pill {
+    margin-top: 0.75rem;
+    display: inline-block;
+    padding: 0.32rem 0.65rem;
+    border-radius: 999px;
+    background-color: rgba(11, 17, 32, 0.65);
+    border: 1px solid var(--bw-border);
+    color: var(--bw-text-secondary);
+    font-size: 0.78rem;
+    font-weight: 500;
+}
+
+/* Sidebar Navigation Buttons */
+section[data-testid="stSidebar"] div.stButton > button {
+    width: 100%;
+    justify-content: flex-start;
+    text-align: left;
+    border-radius: 11px;
+    padding: 0.58rem 0.85rem;
+    font-weight: 600;
+    font-size: 0.92rem;
+    border: 1px solid transparent;
+    background-color: transparent;
+    color: var(--bw-text-secondary);
+    transition: all 0.18s ease;
+}
+
+section[data-testid="stSidebar"] div.stButton > button:hover {
+    background-color: rgba(129, 140, 248, 0.12);
+    color: var(--bw-text-primary);
+    border-color: rgba(129, 140, 248, 0.28);
+    transform: translateX(2px);
+}
+
+section[data-testid="stSidebar"] div.stButton > button[kind="primary"] {
+    background: linear-gradient(135deg, rgba(129, 140, 248, 0.24), rgba(56, 189, 248, 0.18));
+    color: var(--bw-text-primary);
+    border: 1px solid rgba(129, 140, 248, 0.55);
+    box-shadow: 0 4px 14px rgba(129, 140, 248, 0.18);
+}
+
+/* Page Header Banner */
+.bw-page-header {
+    background: linear-gradient(135deg, rgba(23, 32, 51, 0.96), rgba(17, 24, 39, 0.92));
+    border: 1px solid var(--bw-border);
+    border-radius: 18px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.bw-page-title {
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: var(--bw-text-primary);
+    margin: 0;
+    letter-spacing: -0.02em;
+}
+
+.bw-page-subtitle {
+    font-size: 0.92rem;
+    color: var(--bw-text-secondary);
+    margin: 0.25rem 0 0 0;
+}
+
+/* Metric KPI Cards */
+.bw-kpi-card {
+    background-color: var(--bw-bg-card);
+    border: 1px solid var(--bw-border);
+    border-radius: 16px;
+    padding: 1.05rem 1.15rem;
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    height: 100%;
+    margin-bottom: 0.75rem;
+}
+
+.bw-kpi-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(129, 140, 248, 0.45);
+    box-shadow: 0 10px 24px rgba(2, 6, 23, 0.45);
+}
+
+.bw-kpi-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--bw-text-secondary);
+    margin-bottom: 0.35rem;
+}
+
+.bw-kpi-value {
+    font-size: 1.48rem;
+    font-weight: 800;
+    color: var(--bw-text-primary);
+    line-height: 1.2;
+}
+
+.bw-kpi-note {
+    font-size: 0.78rem;
+    color: var(--bw-text-secondary);
+    margin-top: 0.32rem;
+}
+
+.bw-accent-primary { border-top: 3px solid var(--bw-primary); }
+.bw-accent-secondary { border-top: 3px solid var(--bw-secondary); }
+.bw-accent-success { border-top: 3px solid var(--bw-success); }
+.bw-accent-warning { border-top: 3px solid var(--bw-warning); }
+.bw-accent-error { border-top: 3px solid var(--bw-error); }
+
+/* General Content Cards */
+.bw-card {
+    background-color: var(--bw-bg-card);
+    border: 1px solid var(--bw-border);
+    border-radius: 16px;
+    padding: 1.15rem 1.25rem;
+    margin-bottom: 0.9rem;
+}
+
+.bw-section-title {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--bw-text-primary);
+    margin: 0 0 0.75rem 0;
+}
+
+/* Status Badges */
+.bw-badge {
+    display: inline-block;
+    padding: 0.22rem 0.62rem;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+}
+
+.bw-badge-red {
+    background-color: rgba(239, 68, 68, 0.16);
+    color: #FCA5A5;
+    border: 1px solid rgba(239, 68, 68, 0.45);
+}
+
+.bw-badge-orange {
+    background-color: rgba(245, 158, 11, 0.16);
+    color: #FCD34D;
+    border: 1px solid rgba(245, 158, 11, 0.45);
+}
+
+.bw-badge-blue {
+    background-color: rgba(56, 189, 248, 0.16);
+    color: #7DD3FC;
+    border: 1px solid rgba(56, 189, 248, 0.45);
+}
+
+.bw-badge-green {
+    background-color: rgba(34, 197, 94, 0.16);
+    color: #86EFAC;
+    border: 1px solid rgba(34, 197, 94, 0.45);
+}
+
+.bw-badge-muted {
+    background-color: rgba(148, 163, 184, 0.16);
+    color: #CBD5E1;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+}
+
+.bw-badge-purple {
+    background-color: rgba(129, 140, 248, 0.18);
+    color: #C7D2FE;
+    border: 1px solid rgba(129, 140, 248, 0.45);
+}
+
+/* Empty State Card */
+.bw-empty-state {
+    background-color: rgba(23, 32, 51, 0.7);
+    border: 1px dashed rgba(148, 163, 184, 0.32);
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    margin: 0.75rem 0;
+}
+
+.bw-empty-title {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--bw-text-primary);
+    margin-bottom: 0.35rem;
+}
+
+.bw-empty-desc {
+    font-size: 0.9rem;
+    color: var(--bw-text-secondary);
+    margin: 0;
+}
+
+/* Streamlit Buttons and Inputs polish */
+div.stButton > button,
+div.stDownloadButton > button,
+div[data-testid="stFormSubmitButton"] > button {
+    border-radius: 10px;
+    font-weight: 600;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+div.stButton > button[kind="primary"],
+div[data-testid="stFormSubmitButton"] > button[kind="primary"] {
+    background: linear-gradient(135deg, #818CF8, #6366F1);
+    border: none;
+    color: #FFFFFF;
+}
+
+div.stButton > button[kind="primary"]:hover,
+div[data-testid="stFormSubmitButton"] > button[kind="primary"]:hover {
+    box-shadow: 0 6px 18px rgba(129, 140, 248, 0.35);
+    transform: translateY(-1px);
+}
+
+/* Containers with borders */
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    background-color: var(--bw-bg-card);
+    border: 1px solid var(--bw-border) !important;
+    border-radius: 16px !important;
+    padding: 0.4rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .block-container {
+        padding-left: 0.85rem;
+        padding-right: 0.85rem;
+    }
+    .bw-page-title {
+        font-size: 1.35rem;
+    }
+    .bw-kpi-value {
+        font-size: 1.25rem;
+    }
+}
